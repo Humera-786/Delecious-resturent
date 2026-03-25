@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Delicious Restaurant Menu</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fef6e4;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      color: #b3562f;
+    }
+    table {
+      width: 100%;+++++++++++
+      border-collapse: collapse;
+      margin-bottom: 20px;
+    }
+    th, td {
+      border: none;
+      padding: 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background-color: #d08249;
+      color: white;
+    }
+    tr:nth-child(even) {
+      background-color: #fff7e6;
+    }
+    img {
+      width: 80px;
+      height: 80px;
+      border-radius: 8px;
+    }
+    .form-box {
+      border: 1px solid #ccc;
+      padding: 16px;
+      background-color: #fff;
+      border-radius: 10px;
+    }
+    input[type="text"], input[type="email"] {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    .btn {
+      background-color: #c8562f;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .btn:hover {
+      background-color: #9c4122;
+    }
+    .total {
+      font-size: 18px;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Delicious Restaurant Menu</h1>
+  <table>
+    <tr>
+      <th>Food Item</th>
+      <th>Description</th>
+      <th>Price (₹)</th>
+      <th>Select</th>
+    </tr>
+    <tr>
+      <td><img src="https://cdn-icons-png.flaticon.com/512/1404/1404945.png" alt="Pizza"><br>Margherita Pizza</td>
+      <td>Classic pizza with tomato sauce and mozzarella</td>
+      <td>299.00</td>
+      <td><input type="checkbox" class="item" value="299"></td>
+    </tr>
+    <tr>
+      <td><img src="https://cdn-icons-png.flaticon.com/512/1404/1404945.png" alt="Salad"><br>Caesar Salad</td>
+      <td>Fresh romaine lettuce with Caesar dressing</td>
+      <td>850.00</td>
+      <td><input type="checkbox" class="item" value="850"></td>
+    </tr>
+    <tr>
+      <td><img src="https://cdn-icons-png.flaticon.com/512/1404/1404945.png" alt="Pasta"><br>Spaghetti Bolognese</td>
+      <td>Pasta with rich meat sauce</td>
+      <td>425.00</td>
+      <td><input type="checkbox" class="item" value="425"></td>
+    </tr>
+    <tr>
+      <td><img src="https://cdn-icons-png.flaticon.com/512/1404/1404945.png" alt="Salmon"><br>Grilled Salmon</td>
+      <td>Fresh salmon with lemon butter sauce</td>
+      <td>180.00</td>
+      <td><input type="checkbox" class="item" value="180"></td>
+    </tr>
+    <tr>
+      <td><img src="https://cdn-icons-png.flaticon.com/512/1404/1404945.png" alt="Cake"><br>Chocolate Cake</td>
+      <td>Decadent dark chocolate cake slice</td>
+      <td>670.00</td>
+      <td><input type="checkbox" class="item" value="670"></td>
+    </tr>
+  </table>
+
+  <div class="form-box">
+    <label for="name">Name:</label><br>
+    <input type="text" id="name"><br>
+    
+    <label for="contact">Contact (email or phone):</label><br>
+    <input type="text" id="contact"><br>
+
+    <p class="total" id="total">Total: ₹0.00</p>
+    <button class="btn" onclick="placeOrder()">Place Order</button>
+  </div>
+
+  <script>
+    const checkboxes = document.querySelectorAll('.item');
+    const totalDisplay = document.getElementById('total');
+
+    checkboxes.forEach(box => {
+      box.addEventListener('change', updateTotal);
+    });
+
+    function updateTotal() {
+      let total = 0;
+      checkboxes.forEach(box => {
+        if (box.checked) {
+          total += parseFloat(box.value);
+        }
+      });
+      totalDisplay.textContent = 'Total: ₹' + total.toFixed(2);
+    }
+
+    function placeOrder() {
+      const name = document.getElementById('name').value;
+      const contact = document.getElementById('contact').value;
+      if (!name || !contact) {
+        alert("Please enter your name and contact.");
+        return;
+      }
+
+      let selectedItems = [];
+      checkboxes.forEach((box, index) => {
+        if (box.checked) {
+          const row = box.parentElement.parentElement;
+          const itemName = row.cells[0].innerText.split('\n')[1];
+          selectedItems.push(itemName);
+        }
+      });
+
+      alert("Order placed by " + name + " for: " + selectedItems.join(", "));
+    }
+  </script>
+
+</body>
+</html>
